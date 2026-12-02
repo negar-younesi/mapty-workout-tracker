@@ -4,7 +4,7 @@
 
 A responsive workout tracking application built with Vanilla JavaScript and Leaflet.js.
 
-[🚀 Live Demo](https://github.com/negar-younesi/mapty-workout-tracker) | [📂 GitHub Repository](https://github.com/negar-younesi/mapty-workout-tracker)
+[🚀 Live Demo](https://negar-younesi.github.io/mapty-workout-tracker/) | [📂 GitHub Repository](https://github.com/negar-younesi/mapty-workout-tracker)
 
 ---
 
@@ -92,7 +92,7 @@ mapty-workout-tracker/
 
 ## 🌐 Live Demo
 
-[🚀 Open Mapty Live Demo](YOUR_LIVE_DEMO_URL)
+[🚀 Open Mapty Live Demo](https://negar-younesi.github.io/mapty-workout-tracker/)
 
 ---
 
