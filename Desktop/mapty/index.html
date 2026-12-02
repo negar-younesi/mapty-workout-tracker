@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2d3439" />
+
+    <title>Mapty | Workout Tracker</title>
+    <meta
+      name="description"
+      content="Track your running and cycling workouts on an interactive map."
+    />
+
+    <link rel="icon" type="image/png" href="icon.png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script defer src="script.js"></script>
+  </head>
+
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <header class="sidebar__header">
+          <img src="logo.png" alt="Mapty logo" class="logo" />
+          <p class="sidebar__subtitle">Track your movement.</p>
+        </header>
+
+        <section class="stats">
+          <h2 class="section-title">Your statistics</h2>
+
+          <div class="stats__grid">
+            <article class="stat-card">
+              <span class="stat-card__icon">🏃</span>
+              <span class="stat-card__label">Workouts</span>
+              <strong class="stat-card__value" id="total-workouts">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-card__icon">📍</span>
+              <span class="stat-card__label">Total distance</span>
+              <strong class="stat-card__value" id="total-distance">0 km</strong>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-card__icon">⏱️</span>
+              <span class="stat-card__label">Total duration</span>
+              <strong class="stat-card__value" id="total-duration"
+                >0 min</strong
+              >
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-card__icon">⚡</span>
+              <span class="stat-card__label">Average speed</span>
+              <strong class="stat-card__value" id="average-speed"
+                >0 km/h</strong
+              >
+            </article>
+          </div>
+        </section>
+
+        <section class="workouts-section">
+          <div class="section-heading">
+            <h2 class="section-title">Your workouts</h2>
+            <span class="workout-count" id="workout-count">0 activities</span>
+          </div>
+
+          <form class="form hidden" novalidate>
+            <div class="form__row">
+              <label for="type">Type</label>
+              <select id="type" class="form__input form__input--type">
+                <option value="running">Running</option>
+                <option value="cycling">Cycling</option>
+              </select>
+            </div>
+
+            <div class="form__row">
+              <label for="distance">Distance</label>
+              <input
+                id="distance"
+                class="form__input form__input--distance"
+                type="number"
+                min="0.1"
+                step="0.1"
+                placeholder="km"
+              />
+            </div>
+
+            <div class="form__row">
+              <label for="duration">Duration</label>
+              <input
+                id="duration"
+                class="form__input form__input--duration"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="min"
+              />
+            </div>
+
+            <div class="form__row form__row--cadence">
+              <label for="cadence">Cadence</label>
+              <input
+                id="cadence"
+                class="form__input form__input--cadence"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="step/min"
+              />
+            </div>
+
+            <div class="form__row form__row--elevation hidden">
+              <label for="elevation">Elevation</label>
+              <input
+                id="elevation"
+                class="form__input form__input--elevation"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="meters"
+              />
+            </div>
+
+            <p class="form__error" aria-live="polite"></p>
+
+            <div class="form__actions">
+              <button type="submit" class="form__btn">Save workout</button>
+              <button type="button" class="form__cancel">Cancel</button>
+            </div>
+          </form>
+
+          <ul class="workouts"></ul>
+
+          <div class="empty-state" id="empty-state">
+            <span>🗺️</span>
+            <p>No workouts yet.</p>
+            <small>Click anywhere on the map to add your first workout.</small>
+          </div>
+        </section>
+
+        <footer class="sidebar__footer">
+          <button type="button" class="clear-all">Clear all workouts</button>
+          <p>Built with JavaScript & Leaflet</p>
+        </footer>
+      </aside>
+
+      <section class="map-section">
+        <div id="map" aria-label="Interactive workout map"></div>
+
+        <div class="map-hint">
+          <span>📍</span>
+          Click on the map to add a workout
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
